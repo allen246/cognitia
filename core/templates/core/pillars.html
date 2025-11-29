@@ -1,0 +1,29 @@
+{% extends "core/base.html" %}
+{% block title %}Program Pillars{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <h1 class="h2 fw-semibold text-navy mb-3">Program Pillars</h1>
+  <p class="text-muted mb-4">
+    These pillars represent the core capabilities required to run effective AI programs at scale.
+  </p>
+
+  <div class="row row-cols-1 row-cols-md-4 g-3">
+    {% for pillar in pillars %}
+      <div class="col">
+        <article class="card h-100 border-0 shadow-sm pillar-card-clean">
+          <div class="card-body">
+            <h2 class="h6 text-navy mb-1">{{ pillar.title }}</h2>
+            {% if pillar.short_description %}
+              <p class="text-muted small mb-0">{{ pillar.short_description }}</p>
+            {% endif %}
+            <a href="{% url 'pillar_detail' pillar.slug %}" class="stretched-link"></a>
+          </div>
+        </article>
+      </div>
+    {% empty %}
+      <p class="text-muted">Pillars will be added soon.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

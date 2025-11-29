@@ -1,0 +1,48 @@
+{% extends "core/base.html" %}
+{% block title %}{{ service.title }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row g-4">
+    <div class="col-md-7">
+      <h1 class="h2 fw-semibold text-navy mb-3">{{ service.title }}</h1>
+      {% if service.short_description %}
+        <p class="lead text-muted">{{ service.short_description }}</p>
+      {% endif %}
+      <div class="text-muted">
+        {{ service.body|safe }}
+      </div>
+    </div>
+    <div class="col-md-5">
+      <div class="card border-0 shadow-sm">
+        {% if service.card_image %}
+          <img src="{{ service.card_image }}" class="card-img-top" alt="{{ service.title }}">
+        {% endif %}
+        <div class="card-body">
+          <h2 class="h6 fw-semibold text-navy mb-3">More information</h2>
+          <ul class="list-unstyled small mb-0">
+            {% if service.website_url %}
+              <li class="mb-2">
+                <strong>Website:</strong>
+                <a href="{{ service.website_url }}" target="_blank" rel="noopener">
+                  {{ service.website_url }}
+                </a>
+              </li>
+            {% endif %}
+            {% if service.linkedin_url %}
+              <li class="mb-2"><strong>LinkedIn:</strong> <a href="{{ service.linkedin_url }}" target="_blank">LinkedIn</a></li>
+            {% endif %}
+            {% if service.twitter_url %}
+              <li class="mb-2"><strong>Twitter:</strong> <a href="{{ service.twitter_url }}" target="_blank">Twitter</a></li>
+            {% endif %}
+            {% if service.facebook_url %}
+              <li class="mb-2"><strong>Facebook:</strong> <a href="{{ service.facebook_url }}" target="_blank">Facebook</a></li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+      <a href="{% url 'services' %}" class="btn btn-link mt-3">&larr; Back to services</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

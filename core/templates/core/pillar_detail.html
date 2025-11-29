@@ -1,0 +1,43 @@
+{% extends "core/base.html" %}
+{% block title %}{{ pillar.title }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row g-4">
+    <div class="col-md-7">
+      <h1 class="h2 fw-semibold text-navy mb-3">{{ pillar.title }}</h1>
+      {% if pillar.short_description %}
+        <p class="lead text-muted">{{ pillar.short_description }}</p>
+      {% endif %}
+      <div class="text-muted">
+        {{ pillar.body|safe }}
+      </div>
+    </div>
+    <div class="col-md-5">
+      <div class="card border-0 shadow-sm">
+        {% if pillar.card_image %}
+          <img src="{{ pillar.card_image }}" class="card-img-top" alt="{{ pillar.title }}">
+        {% endif %}
+        <div class="card-body">
+          <h2 class="h6 fw-semibold text-navy mb-3">Pillar details</h2>
+          <ul class="list-unstyled small mb-0">
+            {% if pillar.website_url %}
+              <li class="mb-2"><strong>Website:</strong> <a href="{{ pillar.website_url }}" target="_blank">{{ pillar.website_url }}</a></li>
+            {% endif %}
+            {% if pillar.linkedin_url %}
+              <li class="mb-2"><strong>LinkedIn:</strong> <a href="{{ pillar.linkedin_url }}" target="_blank">LinkedIn</a></li>
+            {% endif %}
+            {% if pillar.twitter_url %}
+              <li class="mb-2"><strong>Twitter:</strong> <a href="{{ pillar.twitter_url }}" target="_blank">Twitter</a></li>
+            {% endif %}
+            {% if pillar.facebook_url %}
+              <li class="mb-2"><strong>Facebook:</strong> <a href="{{ pillar.facebook_url }}" target="_blank">Facebook</a></li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+      <a href="{% url 'programs' %}" class="btn btn-link mt-3">&larr; Back to pillars</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
